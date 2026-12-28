@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surface inspection</title>
+<style>
+:root{color-scheme:light;--paper:#f8f9f9;--ink:#1d3339;--dim:#52676e;--teal:#006c64;--hair:#cbd5d7}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:14px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{padding:18px clamp(12px,2.5vw,38px);max-width:1850px;margin:auto}
+header,.bar,.tools,.row,.control,.scale,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header{justify-content:space-between;margin-bottom:14px}h1{font-size:18px;letter-spacing:-.4px;margin:0;font-weight:670}
+#scene{color:var(--dim);font-size:12px}header .row{gap:14px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--teal)}
+button,select,input[type=number]{border:1px solid var(--hair);border-radius:7px;background:white;padding:7px 11px;font-size:13px;cursor:pointer}
+button:hover,select:hover{border-color:var(--teal)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+button[aria-pressed=true],#save{background:var(--teal);border-color:var(--teal);color:white}
+.bar{justify-content:space-between;gap:9px;margin-bottom:10px}#mode{font-weight:620;min-width:165px}
+select{max-width:100%}.tools,.actions{gap:5px}.control{font-size:12px;color:var(--dim)}
+input[type=number]{width:102px;cursor:text;padding:7px}.actions{margin-top:10px;justify-content:space-between}
+#space{position:relative;isolation:isolate;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#d6dfe1,#f1f3f3);box-shadow:inset 0 0 0 1px #1c3d461a}
+canvas{display:block;width:100%;height:clamp(300px,calc(100dvh - 330px),1080px);outline-offset:-3px;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}canvas:focus-visible{outline:2px solid var(--teal)}
+#split{position:absolute;inset:0 auto 0 50%;width:1px;background:#899da599;pointer-events:none}
+.label,#reading{position:absolute;left:13px;top:13px;pointer-events:none;background:#ffffffe8;color:#1c3d46;font-size:12px;padding:5px 10px;border-radius:6px;font-weight:600}
+#right{left:calc(50% + 13px);color:var(--teal)}#reading{left:auto;right:10px;top:auto;bottom:10px;font:11px ui-monospace,monospace}
+.scale{font-size:12px;color:var(--dim);margin-top:8px;min-height:20px}
+#swatch{display:inline-block;width:105px;height:8px;border-radius:4px}
+#sliders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-top:1px solid var(--hair);margin-top:12px;padding-top:12px}
+#sliders label{display:grid;grid-template-columns:1fr auto;gap:3px;font-size:13px}
+#sliders input{grid-column:span 2;width:100%;margin:1px 0}
+output{color:var(--teal)}#tips,#message{font-size:12px;color:var(--dim);margin-top:9px}
+#message:empty{display:none}#message[role=alert]{color:#9b3d23}#message{font-weight:600}
+#settings{width:100%;min-height:70px;padding:8px;border:1px solid var(--hair);border-radius:7px;resize:vertical}
+details{font-size:13px;margin-top:10px}summary{cursor:pointer;color:var(--teal)}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:740px){main{padding:12px}header{gap:8px}header .row{gap:6px}header h1{font-size:16px}
+.stack canvas{height:clamp(390px,150vw,685px)}.stack #split{inset:50% 0 auto;width:100%;height:1px}.stack #right{left:6px;top:calc(50% + 6px)}
+canvas{height:clamp(270px,53dvh,700px)}button,select{font-size:12px;padding:7px 8px}
+#sliders{gap:10px}#sliders label{font-size:12px}#tips{line-height:1.6}.label{left:6px;top:6px;font-size:11px;padding:4px 6px}#right{left:calc(50% + 6px)}
+#reading{font-size:10px;right:6px;bottom:6px}#mode{min-width:0}.tools{gap:4px}}
+</style></head>
+<body><main>
+<header><div class="row"><h1>Surface inspection</h1><span id="scene"></span></div>
+<div class="tools"><button id="reset">Reset</button><button id="recall">Load view</button><button id="save">Save view</button><input type="file" accept=".json" id="file" hidden></div></header>
+<div class="bar"><div class="row">
+<select id="layout" aria-label="Versions"><option value="pair">Before &amp; current</option><option value="single">Current</option><option value="before">Before</option><option value="detail">Clay &amp; diagnostic</option></select>
+<select id="mode" aria-label="Inspection mode">
+<option value="clay">Clay</option><option value="bands">Toon bands</option><option value="cage">Control cage</option><option value="edges">Evaluated edges</option>
+<option value="fit">Fit error</option><option value="max">Maximum curvature</option><option value="min">Minimum curvature</option>
+<option value="variation">Curvature variation</option><option value="stripes">Reflection stripes</option>
+<option value="normal">Normal travel</option><option value="tangent">Tangent travel</option></select>
+<label class="control" id="range">Limit<input type="number" min="0" step="any" id="limit"></label></div>
+<div class="tools"><button id="continuous" title="Second reading on smooth welded UV seams. Sharp edges stay masked.">Ignore UV seams</button><button id="layers">Layers</button><button id="sweep">Sweep light</button></div></div>
+<div id="space"><canvas tabindex="0" id="cv" aria-label="3D view. Drag to orbit, Shift-drag to pan, scroll or pinch to zoom."></canvas>
+<span id="left" class="label"></span><span id="split"></span><span id="right" class="label"></span><span id="reading"></span></div>
+<div class="scale"><span id="swatch"></span><span id="legend"></span></div>
+<div class="actions"><div class="tools" id="angles">
+<button data-angle="0,0">Front</button><button data-angle="40,0">Turn</button><button data-angle="-40,0">Opposite</button>
+<button data-angle="78,0">Near profile</button><button data-angle="90,0">Profile</button>
+<button data-angle="24,-32">Below</button><button data-angle="128,-16">Rear turn</button><button data-angle="180,0">Back</button></div>
+<button id="fit">Fit all</button></div>
+<div id="sliders">
+<label>Light <output id="az"></output><input type="range" id="light" min="-180" max="180" step=".1"></label>
+<label>Height <output id="el"></output><input type="range" id="altitude" min="-90" max="90" step=".1"></label>
+<label>Zoom <output id="mag"></output><input type="range" id="zoom" min="-2" max="9" step=".005"></label>
+</div>
+<div id="message" role="status">Preparing meshes…</div>
+<div id="tips">Drag to orbit · Shift-drag or right-drag to pan · Scroll or pinch to zoom · Arrow keys to turn · Home to reset. The light follows the camera. Check source shaders and cast shadows in Blender.</div>
+<details id="detail"><summary>View settings and surface measurements</summary><p>Save a view as JSON to reload the framing, light, layers and limits on the same pose.</p>
+<textarea readonly id="settings" aria-label="Current view JSON"></textarea><pre id="stats"></pre></details>
+</main>
+<script type="application/json" id="data">/* DATA */</script>
+<script>/* SCRIPT */</script></body></html>

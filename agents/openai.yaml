@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Modeling"
+  short_description: "Build, match and test editable 3D models in Blender"
+  default_prompt: "Use $blender-modeling to build, edit or review a Blender model and verify it for its intended use."

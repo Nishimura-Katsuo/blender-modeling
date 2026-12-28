@@ -1,0 +1,4 @@
+# Keep the guide's byte-based revision and continuation tokens portable.
+* text=auto eol=lf
+*.blend binary
+*.png binary
