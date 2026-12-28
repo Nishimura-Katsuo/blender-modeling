@@ -41,3 +41,7 @@ Open **00   Portrait guide** in Blender's Text Editor for the body name, edit se
 This version targets GPT. To adapt it for Claude, put the skill in your Claude host's skill directory, replace the Codex invocation and install path in the examples, and point the agent to [AGENTS.md](AGENTS.md) through its project instructions. Claude can ignore `agents/openai.yaml`. Map any optional image or inspection tools to ones available in that host. Keep the same page reader, Python helpers, and Blender files.
 
 See [AGENTS.md](AGENTS.md) for maintenance and validation, and the [source index](references/sources.md) for the techniques behind the guide.
+
+## Licensing
+
+The tools and code examples use [GPL-3.0-or-later](LICENSES/GPL-3.0-or-later.txt). The character files, previews, and written guide use [CC BY 4.0](LICENSES/CC-BY-4.0.txt), which allows commercial reuse and adaptation with credit. See [licensing and sample credit](LICENSE.md) for the full breakdown. Linked sources keep their own terms.

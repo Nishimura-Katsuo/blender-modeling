@@ -16,6 +16,8 @@ Claude needs small host-specific changes. Point Claude's project instructions (f
 
 Keep routing and decisions in the guide, repeatable operations in [scripts](scripts), and research links in [references](references). Preserve the guide's unique closing marker. After editing, verify the page boundaries, examples, and links.
 
+Follow the [license split](LICENSE.md) for code, documentation, and assets. Credit techniques in the [source index](references/sources.md). Before including third-party material, verify redistribution rights and compatibility, preserve required notices, and identify any exceptions by file.
+
 Run the affected `check_*.py` scripts in separate background processes. This command tests the character library.
 
 ```sh
