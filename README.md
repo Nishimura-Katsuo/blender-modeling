@@ -30,7 +30,11 @@ python -B "$HOME/.codex/skills/blender-modeling/scripts/baselines.py" --list
 python -B "$HOME/.codex/skills/blender-modeling/scripts/baselines.py" 02 --out hero.blend
 ```
 
-The second command copies a complete studio and refuses to overwrite an existing file. You can also copy a single `.blend` by hand. Open the copy, switch between **Portrait** and **Full figure**, and press **F12** to see the ink and lighting. Both scenes share one character. Frames 1–24 orbit the camera and key in 15° steps. Frame 1 is front, 4 is three-quarter, and 7 is profile.
+The second command copies a complete studio and refuses to overwrite an existing file. You can also copy a single `.blend` by hand.
+
+Open the copy with **Load UI** enabled. **Layout** frames the whole character in **Material Preview** with **Scene Lights** and **Scene World** on. If the irises look blank in Solid mode on bases 01, 02 or 04, switch back to Material Preview to see their shaders.
+
+Switch between **Portrait** and **Full figure** and press **F12** for the camera render with ink. Both scenes share one character. Frames 1–24 orbit the camera and key in 15° steps. Frame 1 is front, 4 is three-quarter, and 7 is profile.
 
 **For an existing scene**, use **File → Append → the chosen file → Collection** and select its numbered character. Disable **Instance Collections** and **Reuse Data** for independent edits. This brings in the figure alone. To browse the four thumbnails, add [assets/baselines](assets/baselines) as an Asset Library and open **Character bases → Portraits**.
 
