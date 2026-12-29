@@ -27,6 +27,46 @@ def body(collection):
     return max(collection.all_objects, key=lambda ob: len(ob.data.vertices))
 
 
+def inspect_hands(title, ob):
+    """Check the complete plate against the actual nail material, including its border."""
+    plate_slot, count, selection = {
+        "01": (2, 27, "Nails · fingers"),
+        "02": (2, 27, "Nail beds"),
+        "03": (9, 22, "Fingernails"),
+        "04": (1, 15, "Nails • hand"),
+    }[title[:2]]
+    groups = {g.name: set() for g in ob.vertex_groups}
+    for vertex in ob.data.vertices:
+        for entry in vertex.groups:
+            if entry.weight >= .5:
+                groups[ob.vertex_groups[entry.group].name].add(vertex.index)
+    plates = [set(p.vertices) for p in ob.data.polygons if p.material_index == plate_slot]
+    all_digits = set()
+    for side in (".L", ".R"):
+        hand = set()
+        label = title + " " + side
+        for stem in ("Thumb", "Index", "Middle", "Ring", "Little"):
+            digit = groups[stem + side]
+            nail = groups["Nail " + stem + side]
+            material = set().union(*(p for p in plates if p & digit))
+            check(len(material) == count and material == nail < digit and not digit & all_digits,
+                  label + " independent " + stem + " with complete nail")
+            hand.update(digit)
+            all_digits.update(digit)
+        combined = groups[selection + side]
+        check(set().union(*(p for p in plates if p & hand)) <= combined <= hand,
+              label + " hand nail selection includes every rim and stays on the fingers")
+        if title.startswith("02"):
+            feet = groups["Nail beds feet" + side]
+            check(feet and all(ob.data.vertices[i].co.z < .2 for i in feet),
+                  label + " separate toenail beds")
+        elif title.startswith("03"):
+            check(groups["Nail crowns" + side] < combined, label + " separate nail crowns")
+        elif title.startswith("04"):
+            web = groups["Finger webs" + side]
+            check(len(web) == 9 and not web & hand, label + " shared web controls stay independent")
+
+
 def inspect_file(title, project):
     bpy.ops.wm.open_mainfile(filepath=str(project), load_ui=False, use_scripts=False)
     count, total, quads, lid, support = EXPECTED[title]
@@ -42,6 +82,7 @@ def inspect_file(title, project):
           and sum(len(o.data.vertices) for o in figure.all_objects) == total,
           title + " editable figure without studio objects")
     ob = body(figure)
+    inspect_hands(title, ob)
     check(len(ob.data.polygons) == quads and all(len(f.vertices) == 4 for f in ob.data.polygons)
           and ob.data.uv_layers and lid in ob.vertex_groups
           and any(m.type == "SUBSURF" and m.show_render for m in ob.modifiers),

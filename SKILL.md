@@ -663,8 +663,9 @@ Cut oblique opening around thumb mound. Feed heel and index web separately. Oppo
 
 ### Relaxed hands and joint relief
 
-- Read gesture at figure scale against body and isolated. Block palm wedge, grouped fingers and angled thumb. Identify lead, followers and largest gap. Resolve tense wrist, cupping and thumb before splitting.
-- Trace each joint chain in profile. Sight down tips for nail fan, curl and web depths. Compare gaps and overlapping reach, accounting for foreshortening. Vary root directions before pulling tips apart. Distribute curl and let web follow thumb.
+- Block palm wedge, grouped fingers and opposing thumb. At figure scale trace both forearm edges through wrist to knuckles. Identify lead finger, followers and largest gap. Resolve tense wrist, abrupt palm bulge and thumb angle before splitting.
+- Isolate each digit. Trace joints, pad and taper from nail side and edge-on. Sight down tips for nail fan, curl and web depths. Distribute curl and let the web follow the thumb.
+- **Return to the whole hand against the body.** Replay the failing view, nearby turns and reverse at delivery size on both sides. Track which tips appear and in what order. For a peg-like thumb, doubled hook or fingers merging into one slab, test forearm roll, knuckle stagger and root directions separately before spreading tips. Allow natural overlap.
 - Shorten inside rows and bunch pads. Carry longer back planes. For beaded joints hold centers and reduce repeated side flare. For hinges spread turn across sections. Check without creases, nails or shading. Restore relief and tint independently. For graphic hands match grouped contours and subtle plane changes before adding tendon detail.
 
 ### Fingertips and nails

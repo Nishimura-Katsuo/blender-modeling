@@ -36,6 +36,12 @@ The second command copies a complete studio and refuses to overwrite an existing
 
 Open **00   Portrait guide** in Blender's Text Editor for the body name, edit selections, and lighting controls. Before rigging, move the spatial face controls and ink falloff into a frame that follows the head. The orbit animates the studio. Character motion needs a rig and deformation tests.
 
+## Editing hands
+
+Use the body mesh's `Thumb.L`, `Index.L`, `Middle.L`, `Ring.L`, or `Little.L` group to select one complete digit. Choose `.R` for the other side. Each selection includes the nail and rim. For the plate alone, use `Nail Index.L` or the corresponding digit name. On 01 and 02, carry the same hand edits through both body shapes.
+
+On 02, `Nail beds.L` and `Nail beds feet.L` select the hand and foot separately. On 03, `Fingernails.L` includes the full plates while `Nail crowns.L` selects just their centers. On 04, `Finger webs.L` holds the shared controls between fingers. Blend larger changes toward the palm and check the web after subdivision.
+
 ## Using Claude
 
 This version targets GPT. To adapt it for Claude, put the skill in your Claude host's skill directory, replace the Codex invocation and install path in the examples, and point the agent to [AGENTS.md](AGENTS.md) through its project instructions. Claude can ignore `agents/openai.yaml`. Map any optional image or inspection tools to ones available in that host. Keep the same page reader, Python helpers, and Blender files.
