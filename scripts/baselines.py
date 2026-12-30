@@ -7,7 +7,8 @@ import argparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "assets" / "baselines"
-BASES = ("01 Woman", "02 Younger Woman", "03 Man", "04 Younger Man")
+BASES = ("01 Woman", "02 Younger Woman", "03 Man", "04 Younger Man",
+         "05 Realistic Man", "06 Realistic Woman")
 
 
 def source(base):

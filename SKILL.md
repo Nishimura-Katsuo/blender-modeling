@@ -1,6 +1,6 @@
 ---
 name: blender-modeling
-description: Build, edit or audit 3D models in Blender and verify .blend files and exports. Includes four editable anime character bases. Use for reference matching, topology, anatomy and expression, anime styling, clothing and accessories, mesh repair, materials, UVs, baking, rigging, deformation and character animation. Read the full guide in order. If any part leaves context, including after compaction, reload the entire guide before resuming Blender work.
+description: Build, edit or audit 3D models in Blender and verify .blend files and exports. Includes four anime and two realistic character bases. Use for reference matching, topology, anatomy and expression, anime styling, clothing, accessories, mesh repair, materials, UVs, baking, rigging, deformation and character animation. Read the full guide in order. If any part leaves context, including after compaction, reload the entire guide before resuming Blender work.
 ---
 
 # Blender modeling
@@ -137,7 +137,7 @@ At [approval](#verify-the-result) compare whole front, profile, back and oblique
 
 #### Judge a region before moving on
 
-Compare distinguishing cues with art. Record strongest mismatch, gains and collateral losses before diagnostics. [Resolve conflicts by feature](#resolve-conflicting-views). For a character set align related views by stable landmarks under identical lights. Compare how each treats the same feature, then recheck each original. Preserve distinct proportions, age and expression.
+Judge the candidate alone beside the reference. Name the strongest visible mismatch and where to see it before opening scores or revision history. Compare gains and losses. [Resolve conflicts by feature](#resolve-conflicting-views). For a set align stable landmarks under identical lights, compare a feature across figures, then recheck each original. Preserve distinct proportions, age and expression.
 
 ##### Compare versions without revealing their order
 
@@ -351,11 +351,11 @@ Follow endpoints and interior samples against depth or camera rays. Toggle occlu
 
 [Sources](references/sources.md#character-build-order)
 
-**For new anime humans, start from the closest [bundled face and figure](README.md#choose-a-starting-point)** by proportions and expression. Choose 01 Woman, 02 Younger Woman, 03 Man or 04 Younger Man. Honor a specified base, supplied mesh or scratch build. Skip incompatible anatomy or topology.
+**For new human characters, start with the closest compatible [bundled face and figure](README.md#choose-a-starting-point)** by style, proportions and expression. Anime bases are 01 Woman, 02 Younger Woman, 03 Man and 04 Younger Man. Choose 05 Realistic Man or 06 Realistic Woman for realism. Honor a specified base, supplied mesh or scratch build. Skip incompatible anatomy or topology.
 
-- **New project.** From the project directory run `python -B "<skill>/scripts/baselines.py" 02 --out hero.blend` with the actual skill path and chosen number. Edit only the copy. Portrait and Full figure share one character. F12 renders live EEVEE and Freestyle. Frames 1–24 orbit camera and key.
-- **Existing scene.** `figure = helper("baselines")["append"]("02")` adds an independent editable collection without the studio. Use the returned collection to handle name collisions. See [setup](#blender-python-helpers).
-- **Adapt.** These are unrigged. Preserve subdivision, UVs, edit groups and keys. On 01/02 check the body support key at 1 fitted and 0 with top and hardware off. Refit layers after edits. Retarget existing face shading and ink falloff after proportion changes and into head space before binding. Avoid stacking duplicate shaders.
+- **New project.** Run `python -B "<skill>/scripts/baselines.py" 02 --out hero.blend` with the skill path and chosen number. Edit the copy. Portrait and Full figure share one unrigged character. F12 renders the studio. On 01–04 frames 1–24 orbit in EEVEE with Freestyle. On 05–06 frames 1–6 switch Cycles cameras.
+- **Existing scene.** `figure = helper("baselines")["append"]("02")` appends an independent collection without the studio or renderer settings. Use the returned collection for name collisions. See [setup](#blender-python-helpers).
+- **Adapt.** Preserve subdivision, UVs, edit groups and keys. On 01, 02 and 06 carry shared edits through both shapes. Check support at 1 fitted and 0 with top and hardware hidden. Refit layers. Retarget anime face shading and ink falloff after proportion edits and into head space before binding. On 05–06 protect the Skin UVs, [fine hair](README.md#check-changes), lashes and tear lines.
 
 1. Register art and set scale, stance and motion. Fit or block head to feet including hands and removable proxy hair, clothes and props. Compare overlays and opaque views. Resolve stance and largest proportion error through a turn.
 2. **Pass the [rough portrait](#head-structure-and-expression) before detailed hair or costume.** Prove a difficult join in context, e.g. eye with brow and cheek or two fingers with web and palm. Leave joinable boundaries. Test a local edit and any intended bend. Isolate join, pose, subdivision and occlusion for assembly faults.
@@ -368,7 +368,7 @@ For full figures check **both sides and every join**, including unnamed parts. F
 - **Head.** Bare skull, cheek, jaw, openings, gaze, ear and neck. Restore haircut and jewelry for portrait, attachments, roots and tips from behind and below.
 - **Torso.** Clavicle through shoulder and underarm, resting chest into ribs, back, waist, seat and thigh roots. Look beneath clothing for capped limbs, dents and gaps.
 - **Limbs.** Trace bends and roll through wrists and ankles. Inspect both hand surfaces, thumb sides, gesture, every digit, web, knuckle, intended nail, arch, heel and sole contact. Expose both feet.
-- **Layers.** Compare uncovered support, isolated layer and assembly. Check thickness, straps, trim, repeated fasteners and rigid supports individually. Section tight contacts and distinguish compression from crossing.
+- **Layers.** Compare bare support, isolated layer and assembly. Check thickness, straps, trim, fasteners and rigid supports individually. Distinguish compression from crossing in section. After reshaping support, recheck evaluated attachments even when their data and UVs stayed unchanged.
 
 ### Pose and material response
 
@@ -418,7 +418,7 @@ print(trim["check_attachment"](braid))
 
 **Before detailed hair or clothing, match the intended person, apparent age, head shape, expression and attitude in a rough portrait at the original angle.** Resolve likeness failures even if contours pass.
 
-1. **Match.** Show neck, shoulders, rough hair and opaque feature colors. Match projection, tilt, turn, gaze, expression and head size. Beside the [original](#preserve-identity-across-sheets) name strongest cue and worst mismatch before scoring. Judge face, skull, haircut and smoothness separately.
+1. **Match.** Include neck, shoulders, rough hair and opaque feature colors. Match projection, tilt, turn, gaze, expression and head size. For small [originals](#preserve-identity-across-sheets) compare at native head size. Test slight camera changes against independent landmarks before sculpting a subtle mismatch. Label inferred detail. Judge face, skull, haircut and smoothness separately.
 2. **Isolate.** Hide hair, ink, makeup and eye art. Match bare views where available. In profile trace crown, forehead, brow, bridge, tip, lips, chin, throat and skull back. From above, below and both obliques check [cheek and jaw](#check-facial-volume), lid seats and lip corners. Sweep a reflection from lid to smile. Check kinks in sections, edges and [curvature](#curvature-heat-maps).
 3. **Read.** Name gaze target, tension, quiet areas and nearest wrong expression. Judge eyes and brows with mouth hidden, then mouth with cheeks, then whole. Restore fringe, lashes, ink, shadows and shine singly. For age check cheek height and fullness, lower-face length, jaw taper, chin projection and relative eye size. Isolate smile lift, framing and light before reshaping.
 4. **Decide.** At viewing size compare exact profile, a nearby turn and a low oblique, bare then with eyes, lashes and brows. Follow brow–lash gap, exposed iris and continuous sweep from chin along jaw toward ear and throat. **Reject a lost gap, second ledge, clipped chin or wrong expression even when outlines match.** Include a withheld turn where visibility changes. Save approved cues and view. Recheck whole head and figure after local edits, shading and motion.
@@ -516,7 +516,7 @@ For modeled cornea omit `uv` and `center`. Shallow eyes need clean tangent UV, U
 
 [Sources](references/sources.md#anime-hair-and-highlights)
 
-Match the particular drawn shapes. For realistic fibers use the destination groom workflow.
+Match the particular drawn shapes. For realistic fibers follow the destination groom workflow. A UV root may translate without turning the strand. After skin edits compare direction, exit, re-entry and tip clearance including radius. [Sample bound curves](scripts/groom_review.py) on 05–06. Refit affected strands and recheck after reopening.
 
 ### Establish the haircut
 
@@ -647,7 +647,7 @@ For remeshed guides keep originals and production cage. Blend locally, fading wh
 
 ### Establish proportions and joint centers
 
-Measure along wrist center to middle knuckle and across index to little knuckle. Compare palm, back and thin profile. For curls use neutral copy or relaxed chain length. Separate joint-to-tip from exposure beyond web. Match landmarks and pose. Preserve stylization.
+Measure wrist center to middle knuckle and across index to little knuckle. Mark knuckle centers, webs, bends and nails separately. Distinguish joint-to-tip length from exposure beyond the web. For curls use a neutral copy or chain length. Take stylization from the art and check grouping and opposition against a comparable real pose.
 
 1. Block heel, thumb and little-finger pads, hollow and transverse arch. Stagger four knuckle centers. Run broad forms toward wrist along metacarpals. Check each against its joint in bare clay.
 2. Prove two adjacent digits with palm. Stagger openings along arch, varying root depth and distance from wrist on each side. Turn rows through saddles so webs reach farther on the palm. If fingers emerge from one shelf, rebuild individual openings.
@@ -659,14 +659,16 @@ Compare neutral wrist–middle tip to elbow–wrist and stature. Check [wrist ta
 
 ### Thumb, webs and gesture
 
-Cut oblique opening around thumb mound. Feed heel and index web separately. Oppose thumb pad to finger pads. Hide body and inspect gap from palm, back and along it. Section just beyond web and farther out. Check subdivided clearance. For reversed index contours hold root and redistribute web rows. Check little-finger edge separately.
+Cut an oblique opening around the thumb mound. Feed heel and index web separately. Oppose thumb pad to finger pads. Hide the body and check the gap from palm, back and along it after subdivision. For reversed index contours hold the root and redistribute web rows. Check the little-finger edge separately.
+
+Trace the thumb from wrist through mound to pad. Cut perpendicular to its local axis beyond the web, through the joint and toward the nail. **Compare width, depth and center path together.** A narrowing shaft can bulge front to back. A hook can come from concentrating the bend at the tip. Preserve intended knuckle and pad relief. [Measure resting digits](README.md#check-changes) with [digit_sections.py](scripts/digit_sections.py). Discard partial cuts into the web.
 
 ### Relaxed hands and joint relief
 
 - Block palm wedge, grouped fingers and opposing thumb. At figure scale trace both forearm edges through wrist to knuckles. Identify lead finger, followers and largest gap. Resolve tense wrist, abrupt palm bulge and thumb angle before splitting.
-- Isolate each digit. Trace joints, pad and taper from nail side and edge-on. Sight down tips for nail fan, curl and web depths. Distribute curl and let the web follow the thumb.
+- Isolate each digit. Trace joints, pad and taper from the nail side and edge-on. Sight down the tips for nail fan, curl and web depths. Distribute curl along the joint chain. Let the web follow the thumb.
 - **Return to the whole hand against the body.** Replay the failing view, nearby turns and reverse at delivery size on both sides. Track which tips appear and in what order. For a peg-like thumb, doubled hook or fingers merging into one slab, test forearm roll, knuckle stagger and root directions separately before spreading tips. Allow natural overlap.
-- Shorten inside rows and bunch pads. Carry longer back planes. For beaded joints hold centers and reduce repeated side flare. For hinges spread turn across sections. Check without creases, nails or shading. Restore relief and tint independently. For graphic hands match grouped contours and subtle plane changes before adding tendon detail.
+- Shorten inside rows into the pads and carry longer back planes. For beaded joints hold centers and reduce repeated side flare. Spread abrupt hinges across sections. Compare bare clay before restoring creases, nails and tint separately. Resolve grouped contours before tendon detail.
 
 ### Fingertips and nails
 
@@ -1130,7 +1132,7 @@ Run each linked script in place of `check_review.py`. Judge artwork separately.
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_review.py
 ~~~
 
-- [Bases](scripts/check_baselines.py) · Standalone copies, studio scenes, controls, catalog and independent appends.
+- [Bases](scripts/check_baselines.py) · Standalone copies, studio scenes, controls, catalog, independent appends, thumb sections and fine hair.
 - [Review](scripts/check_review.py) · Keyed snapshots, edit response, quad turns, contacts, atlas masks, inspector and examples.
 - [General](scripts/check_helpers.py) · Mesh, weights, motion, projection, camera, edges, shader selection and cleanup.
 - [Parts](scripts/check_parts.py) · Registration, repair, binding, hulls, UVs, occlusion, material restoration and bakes.
